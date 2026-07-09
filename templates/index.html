@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction System</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-decor decor-1"></div>
+    <div class="background-decor decor-2"></div>
+    <div class="background-decor decor-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <i class="fa-solid fa-house-chimney logo-icon"></i>
+            </div>
+            <h1>House Price Prediction</h1>
+            <p class="subtitle">Estimate the market value of your property using advanced Machine Learning</p>
+        </header>
+
+        <!-- Main Glassmorphism Prediction Card -->
+        <main class="prediction-card">
+            <form id="prediction-form" onsubmit="submitPrediction(event)">
+                <div class="form-grid">
+                    <!-- Bedrooms Input -->
+                    <div class="form-group">
+                        <label for="bedrooms">
+                            <i class="fa-solid fa-bed input-icon"></i> Bedrooms
+                        </label>
+                        <input type="number" id="bedrooms" name="bedrooms" min="1" max="10" placeholder="e.g. 3" required>
+                        <span class="error-msg" id="bedrooms-error"></span>
+                    </div>
+
+                    <!-- Bathrooms Input -->
+                    <div class="form-group">
+                        <label for="bathrooms">
+                            <i class="fa-solid fa-bath input-icon"></i> Bathrooms
+                        </label>
+                        <input type="number" id="bathrooms" name="bathrooms" min="1" max="8" step="0.5" placeholder="e.g. 2.5" required>
+                        <span class="error-msg" id="bathrooms-error"></span>
+                    </div>
+
+                    <!-- Living Rooms Input -->
+                    <div class="form-group">
+                        <label for="living_room">
+                            <i class="fa-solid fa-couch input-icon"></i> Living Rooms
+                        </label>
+                        <input type="number" id="living_room" name="living_room" min="1" max="5" placeholder="e.g. 1" required>
+                        <span class="error-msg" id="living_room-error"></span>
+                    </div>
+
+                    <!-- Kitchen Input -->
+                    <div class="form-group">
+                        <label for="kitchen">
+                            <i class="fa-solid fa-kitchen-set input-icon"></i> Kitchens
+                        </label>
+                        <input type="number" id="kitchen" name="kitchen" min="1" max="3" placeholder="e.g. 1" required>
+                        <span class="error-msg" id="kitchen-error"></span>
+                    </div>
+
+                    <!-- Area Input -->
+                    <div class="form-group full-width">
+                        <label for="area">
+                            <i class="fa-solid fa-ruler-combined input-icon"></i> Area (Square Feet)
+                        </label>
+                        <input type="number" id="area" name="area" min="100" max="20000" placeholder="e.g. 1500" required>
+                        <span class="error-msg" id="area-error"></span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="predict-btn">
+                        <span class="btn-text"><i class="fa-solid fa-calculator"></i> Predict Price</span>
+                        <span class="loader" id="btn-loader"></span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Loading overlay or state -->
+            <div class="loading-overlay" id="loading-overlay">
+                <div class="pulse-loader"></div>
+                <p>Analyzing parameters and predicting price...</p>
+            </div>
+
+            <!-- Result Card (Hidden by default, displayed via JS) -->
+            <div class="result-card" id="result-card">
+                <div class="result-header">
+                    <i class="fa-solid fa-circle-check success-icon"></i>
+                    <h3>Estimated Selling Price</h3>
+                </div>
+                <div class="price-display" id="price-display">₹0</div>
+                <div class="result-details">
+                    <p>Based on a regression model trained on local real estate listings.</p>
+                    <div class="summary-pills">
+                        <span class="pill"><i class="fa-solid fa-bed"></i> <span id="summary-beds">0</span> Beds</span>
+                        <span class="pill"><i class="fa-solid fa-bath"></i> <span id="summary-baths">0</span> Baths</span>
+                        <span class="pill"><i class="fa-solid fa-ruler-combined"></i> <span id="summary-area">0</span> sq.ft</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error alert box -->
+            <div class="alert-box error" id="alert-box">
+                <i class="fa-solid fa-triangle-exclamation alert-icon"></i>
+                <span class="alert-message" id="alert-message">Invalid Input! Please check your fields.</span>
+                <button type="button" class="alert-close" onclick="hideAlert()">&times;</button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Developed for Machine Learning Internship</p>
+            <p class="copyright">&copy; 2026 House Price Prediction System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
