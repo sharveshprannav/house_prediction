@@ -120,5 +120,6 @@ def predict():
         }), 500
 
 if __name__ == '__main__':
-    # Run the application
-    app.run(debug=True, port=5000)
+    # Render provides a PORT environment variable; fall back to 5000 for local dev
+    port = int(os.environ.get('PORT', 5000))
+    app.run(debug=False, host='0.0.0.0', port=port)
